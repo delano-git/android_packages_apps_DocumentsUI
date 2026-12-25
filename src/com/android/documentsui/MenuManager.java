@@ -115,6 +115,7 @@ public abstract class MenuManager {
         updateSort(mOptionMenu.findItem(getRes(R.id.option_menu_sort)));
         updateLauncher(mOptionMenu.findItem(getRes(R.id.option_menu_launcher)));
         updateShowHiddenFiles(mOptionMenu.findItem(getRes(R.id.option_menu_show_hidden_files)));
+        updateVerifyCopySha256(mOptionMenu.findItem(getRes(R.id.option_menu_verify_copy_sha256)));
         updateAddLauncherShortcut(mOptionMenu.findItem(getRes(R.id.option_menu_add_shortcut)));
 
         if (isUseMaterial3FlagEnabled()) {
@@ -325,6 +326,10 @@ public abstract class MenuManager {
                 mState.showHiddenFiles
                         ? getRes(R.string.menu_hide_hidden_files)
                         : getRes(R.string.menu_show_hidden_files));
+    }
+
+    protected void updateVerifyCopySha256(MenuItem verifyCopy) {
+        Menus.setEnabledAndVisible(verifyCopy, false);
     }
 
     protected void updateSort(MenuItem sort) {
